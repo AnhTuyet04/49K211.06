@@ -7,18 +7,29 @@ let currentPage = 1;    // Theo dõi trang hiện tại đang hiển thị
 const rowsPerPage = 10; // Giới hạn số dòng hiển thị trên mỗi trang bảng
 
 /** Tính toán các chỉ số thống kê ở đầu trang (Dashboard mini) */
+/** Tính toán các chỉ số thống kê ở đầu trang (Dashboard mini) */
 function updateRoomStats() {
-    const total = rawPhong.length;
-    const empty = rawPhong.filter(r => r.TrangThaiPhong === 'Trống').length;
-    const full = rawPhong.filter(r => r.TrangThaiPhong === 'Đầy').length;
-    const sv = rawPhong.reduce((sum, r) => sum + (parseInt(r.SoSinhVienHienTai) || 0), 0);
+    // 1. Tính toán các con số cơ bản
+    const total = rawPhong.length; 
+    const empty = rawPhong.filter(r => r.TrangThaiPhong === 'Trống').length; 
+    const full = rawPhong.filter(r => r.TrangThaiPhong === 'Đầy').length; 
+    
+    // 2. Tính tổng số sinh viên hiện tại (SV)
+    const sv = rawPhong.reduce((sum, r) => sum + (parseInt(r.SoSinhVienHienTai) || 0), 0); 
 
-    document.getElementById('statTotal').innerText = total;
-    document.getElementById('statEmpty').innerText = empty;
-    document.getElementById('statFull').innerText = full;
-    document.getElementById('statSV').innerText = sv;
-    // Tỷ lệ lấp đầy (Full rate)
-    document.getElementById('statRate').innerText = total > 0 ? Math.round((full / total) * 100) + '%' : '0%';
+    // 3. Tính tổng sức chứa tối đa (Capacity)
+    const totalCapacity = rawPhong.reduce((sum, r) => sum + (parseInt(r.SucChuaToiDa) || 0), 0);
+
+    // 4. Cập nhật dữ liệu lên giao diện
+    document.getElementById('statTotal').innerText = total; 
+    document.getElementById('statEmpty').innerText = empty; 
+    document.getElementById('statFull').innerText = full; 
+    document.getElementById('statSV').innerText = sv; 
+
+    // 5. Tính toán Tỷ lệ sử dụng (%) 
+    // Công thức mới: (Tổng SV / Tổng sức chứa) * 100
+    const usageRate = totalCapacity > 0 ? Math.round((sv / totalCapacity) * 100) : 0;
+    document.getElementById('statRate').innerText = usageRate + '%';
 }
 
 // ==========================================================
@@ -38,6 +49,8 @@ async function loadPhong(type) {
     } catch (err) {
         console.error("Lỗi:", err);
         // Dữ liệu giả định (Mock data) khi server không phản hồi để đảm bảo giao diện không trống
+        // ===== THÔNG BÁO LỖI TRÊN GIAO DIỆN =====
+        alert("Không kết nối được Database. Hệ thống sẽ dùng dữ liệu mẫu.");
         rawPhong = [
             { TenPhong: "A101", Khu: "A", LoaiPhong: "Nam", SoSinhVienHienTai: 2, SucChuaToiDa: 8, TrangThaiPhong: "Trống", GhiChu: "Phòng tầng 1" },
             { TenPhong: "D201", Khu: "B", LoaiPhong: "Nữ", SoSinhVienHienTai: 6, SucChuaToiDa: 6, TrangThaiPhong: "Đầy", GhiChu: "Thoáng mát" }
@@ -233,11 +246,6 @@ function openEditRoom(roomName) {
     // 7. Ghi chú: Chỉnh sửa bình thường
     document.getElementById('editRoomNote').value = room.GhiChu || "";
 
-    // // Cập nhật nút bấm: Thay "Lưu" (cho thêm mới) thành logic "saveRoom" và nút "Hủy"
-    // document.getElementById('addRoomModalButtons').innerHTML =
-    //     createButton("Lưu", "updateRoomData()") +
-    //     createButton("Hủy", "toggleModal('addRoomModal')");
-
     toggleModal('editRoomModal');
 }
 
@@ -367,15 +375,28 @@ const PhongHTML = `
             </div>
 
             <!-- ================= THỐNG KÊ PHÒNG ================= -->
-            <!-- Các card hiển thị thống kê tổng quan -->
             <div class="flex gap-4 mb-8">
-                <div class="stat-card text-left"><p class="text-[10px] font-bold text-gray-400 text-left">TỔNG PHÒNG</p><p class="text-3xl font-bold" id="statTotal">0</p></div>
-                <div class="stat-card border-l-4 border-green-500 text-left"><p class="text-[10px] font-bold text-gray-400">PHÒNG TRỐNG</p><p class="text-3xl font-bold text-green-500" id="statEmpty">0</p></div>
-                <div class="stat-card border-l-4 border-red-500 text-left"><p class="text-[10px] font-bold text-gray-400">PHÒNG ĐẦY</p><p class="text-3xl font-bold text-red-500" id="statFull">0</p></div>
-                <div class="stat-card border-l-4 border-blue-500 text-left"><p class="text-[10px] font-bold text-gray-400">TỔNG SV</p><p class="text-3xl font-bold text-blue-500" id="statSV">0</p></div>
-                <div class="stat-card border-l-4 border-purple-400 text-left"><p class="text-[10px] font-bold text-gray-400">TỶ LỆ</p><p class="text-3xl font-bold text-purple-500" id="statRate">0%</p></div>
+            <div onclick="goToReportPage()" class="stat-card text-left cursor-pointer hover:shadow-md transition-all">
+                <p class="text-[10px] font-bold text-gray-400 text-left">TỔNG PHÒNG</p>
+                <p class="text-3xl font-bold" id="statTotal">0</p>
             </div>
-
+            <div onclick="goToReportPage()" class="stat-card border-l-4 border-green-500 text-left cursor-pointer hover:shadow-md transition-all">
+                <p class="text-[10px] font-bold text-gray-400">PHÒNG TRỐNG</p>
+                <p class="text-3xl font-bold text-green-500" id="statEmpty">0</p>
+            </div>
+            <div onclick="goToReportPage()" class="stat-card border-l-4 border-red-500 text-left cursor-pointer hover:shadow-md transition-all">
+                <p class="text-[10px] font-bold text-gray-400">PHÒNG ĐẦY</p>
+                <p class="text-3xl font-bold text-red-500" id="statFull">0</p>
+            </div>
+            <div onclick="goToReportPage()" class="stat-card border-l-4 border-blue-500 text-left cursor-pointer hover:shadow-md transition-all">
+                <p class="text-[10px] font-bold text-gray-400">TỔNG SV</p>
+                <p class="text-3xl font-bold text-blue-500" id="statSV">0</p>
+            </div>
+            <div onclick="goToReportPage()" class="stat-card border-l-4 border-purple-400 text-left cursor-pointer hover:shadow-md transition-all">
+                <p class="text-[10px] font-bold text-gray-400">TỶ LỆ</p>
+                <p class="text-3xl font-bold text-purple-500" id="statRate">0%</p>
+            </div>
+        </div>
             <!-- ================= BỘ LỌC TÌM KIẾM ================= -->
             <!-- Thanh tìm kiếm và lọc dữ liệu phòng -->
             <div class="flex gap-4 mb-6">

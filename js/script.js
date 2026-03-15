@@ -16,6 +16,9 @@ function createButton(type, onClick) {
     return `<button onclick="${onClick}" class="${btn.class}">${iconHtml}${type}</button>`;
 }
 
+// ==========================================================
+// HÀM ĐIỀU HƯỚNG CHUYỂN TRANG
+// ==========================================================
 // Hàm chuyển đổi giữa các trang/module trong giao diện
 function switchPage(pageId, element){
 
@@ -58,12 +61,34 @@ function switchPage(pageId, element){
             <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-20 text-center text-gray-400">
                 Module đang được phát triển
             </div>
-
         </section>
         `;
     }
 }
 
+/** Hàm bổ trợ để chuyển sang trang Báo cáo từ thẻ thống kê */
+function goToReportPage() {
+    // 1. Tìm tất cả các mục menu bên trái
+    const navItems = document.querySelectorAll('.nav-item');
+    
+    // 2. Tìm mục có tên là "Báo cáo & Thống kê"
+    const reportMenu = Array.from(navItems).find(nav => 
+        nav.innerText.includes('Báo cáo') || nav.innerText.includes('Thống kê')
+    );
+
+    if (reportMenu) {
+        // 3. Gọi hàm chuyển trang đã có sẵn trong script.js
+        switchPage("Bao cao & Thong ke", reportMenu);
+    } else {
+        // Nếu không tìm thấy menu, vẫn cố gắng render module báo cáo
+        renderBaoCaoThongKeModule();
+        loadBaoCaoThongKe();
+    }
+}
+
+// ==========================================================
+// HÀM BẬT/TẮT MODAL VÀ DỌN DẸP FORM
+// ==========================================================
 // Hàm bật/tắt modal (popup form thêm/sửa dữ liệu)
 function toggleModal(id) { 
 
