@@ -1,0 +1,138 @@
+/* CSS CƠ BẢN: Định dạng font chữ chung cho toàn trang và màu nền tổng thể */
+body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        
+/* NAVIGATION: Hiệu ứng chuyển động khi hover/click và định dạng chung cho các mục menu */
+/* Bao gồm: font chữ, màu chữ, căn icon + text, khoảng cách giữa icon và chữ */
+.nav-item { transition: all 0.2s; font-weight: 500; color: #ffffff; display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 10px 20px; }
+
+/* NAVIGATION ACTIVE: Khi menu được chọn (đang ở trang đó) */
+/* Đổi màu nền sang vàng và chữ xanh đậm để nổi bật */
+.nav-active { background-color: #facc15 !important; color: #1e3a8a !important; font-weight: 700; }
+        
+/* COMPONENT: Thẻ thống kê hiển thị các số liệu nhanh trên dashboard */
+/* Ví dụ: tổng phòng, tổng sinh viên, phòng trống... */
+.stat-card { background: white; padding: 1.25rem; border-radius: 0.5rem; min-width: 150px; flex: 1; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+
+/* MODAL: Lớp phủ popup hiển thị form thêm/sửa dữ liệu */
+/* fixed + inset:0 giúp modal phủ toàn màn hình */
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+
+/* MODAL ACTIVE: Khi modal được mở thì hiển thị bằng flex */
+.modal.active { display: flex; }
+        
+/* PAGE SECTION: Mặc định ẩn tất cả các section (module) */
+/* Khi chuyển chức năng thì JS sẽ bật class active */
+.page-section { display: none; }
+
+/* Khi section có class active thì hiển thị */
+.page-section.active { display: block; }
+        
+/* FORM INPUT: Ẩn nút tăng giảm của input number trên Chrome */
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* REQUIRED FIELD: Tự động thêm dấu * đỏ sau label bắt buộc */
+.required::after { content: " *"; color: #ef4444; font-weight: bold; }
+
+/* FORM DISABLED: Định dạng input chỉ đọc hoặc select bị disable */
+/* Làm mờ và đổi con trỏ để thể hiện không chỉnh sửa được */
+input:read-only, select:disabled { background-color: #f1f5f9; cursor: not-allowed; color: #64748b; }
+
+/* PHÂN TÍCH THỐNG KÊ: Thanh tiến trình hiển thị tỷ lệ giới tính hoặc khu vực */
+.progress-container { background-color: #f1f5f9; height: 8px; border-radius: 4px; width: 120px; overflow: hidden; }
+
+/* Thanh tiến trình bên trong container */
+.progress-bar { height: 100%; border-radius: 4px; }
+
+/* Màu thanh tiến trình cho sinh viên nam */
+.bg-male { background-color: #3b82f6; }
+
+/* Màu thanh tiến trình cho sinh viên nữ */
+.bg-female { background-color: #f472b6; }
+
+
+/* BIẾN CSS (CSS VARIABLES): Định nghĩa màu sắc chủ đạo cho toàn bộ dashboard */
+/* Giúp dễ thay đổi theme hoặc tái sử dụng màu */
+:root {
+    --primary-blue: #00338D;      /* màu xanh chính của hệ thống */
+    --secondary-yellow: #FFC107;  /* màu vàng phụ */
+    --bg-light: #F4F7FE;          /* màu nền dashboard */
+    --text-main: #333;            /* màu chữ chính */
+    --success: #28a745;           /* màu trạng thái thành công */
+    --danger: #dc3545;            /* màu cảnh báo/lỗi */
+    --warning: #ffc107;           /* màu cảnh báo trung bình */
+}
+
+/* CONTAINER DASHBOARD: vùng chứa toàn bộ phần thống kê */
+.dashboard-container {
+    padding: 20px;
+    background-color: var(--bg-light);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* GRID THỐNG KÊ: bố trí các stat-card theo dạng lưới */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 cột bằng nhau */
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* CARD THỐNG KÊ: thẻ hiển thị các số liệu */
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+/* Tiêu đề trong card thống kê */
+.stat-card h3 { font-size: 14px; color: #888; margin-bottom: 10px; }
+
+/* Giá trị thống kê lớn trong card */
+.stat-card .value { font-size: 24px; font-weight: bold; }
+
+/* CARD HIGHLIGHT: thẻ hiển thị tỷ lệ sử dụng phòng nổi bật */
+.usage-rate-card {
+    background: #F3E8FF;
+    border: 1px solid #D1B3FF;
+}
+
+/* Giá trị hiển thị lớn hơn để nhấn mạnh */
+.usage-rate-card .value { color: #8B5CF6; font-size: 32px; }
+
+/* KHU VỰC BIỂU ĐỒ: chia layout biểu đồ và panel phụ */
+.chart-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* biểu đồ chính lớn hơn */
+    gap: 20px;
+}
+
+/* PANEL CARD: container chứa biểu đồ hoặc bảng thống kê */
+.card-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    min-height: 300px;
+}
+
+/* CONTAINER THANH TIẾN TRÌNH */
+.progress-bar-container {
+    height: 10px;
+    background: #eee;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* PHẦN ĐỔ MÀU CỦA THANH TIẾN TRÌNH */
+.progress-fill { height: 100%; transition: width 0.5s ease-in-out; }
+
+/* Ẩn toàn bộ section của các module theo mặc định */
+.page-section{
+display:none;
+}
+
+/* Khi section có class active thì hiển thị nội dung module */
+.page-section.active{
+display:block;
+}

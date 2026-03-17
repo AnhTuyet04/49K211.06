@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- Khai báo bộ mã ký tự UTF-8 để hiển thị tiếng Việt -->
+    <meta charset="UTF-8">
+
+    <!-- Giúp website hiển thị tốt trên các thiết bị di động -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Tiêu đề hiển thị trên tab trình duyệt -->
+    <title>DMS - Dormitory Management System</title>
+    
+    <!-- Import TailwindCSS để sử dụng framework CSS nhanh -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Import font Inter từ Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Import thư viện icon Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- File CSS tùy chỉnh của project -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="min-h-screen text-[13px]">
+
+    <!-- ================= HEADER ================= -->
+    <!-- Thanh header phía trên gồm logo, tìm kiếm và thông tin admin -->
+    <header class="bg-[#1e3a8a] px-8 py-3 flex justify-between items-center border-b border-blue-800">
+
+        <!-- Logo hệ thống -->
+        <div class="flex items-center gap-2">
+            <div class="bg-yellow-400 p-1 rounded"><i class="fa-solid fa-hotel text-white text-xl"></i></div>
+            <div>
+                <h1 class="text-xl font-extrabold text-white leading-tight">DMS</h1>
+                <p class="text-[8px] text-blue-200 uppercase">Dormitory Management System</p>
+            </div>
+        </div>
+
+        <!-- Thanh tìm kiếm toàn hệ thống -->
+        <div class="flex-1 max-w-xl mx-10 relative">
+            <input type="text" id="topSearch" oninput="filterData()" placeholder="Tìm kiếm..." class="w-full bg-white rounded py-1.5 px-4 pl-10 outline-none border-none">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-gray-400"></i>
+        </div>
+
+        <!-- Khu vực thông báo và tài khoản admin -->
+        <div class="flex items-center gap-6 text-white">
+            <i class="fa-solid fa-bell text-lg cursor-pointer"></i>
+            <div class="flex items-center gap-3 font-semibold cursor-pointer">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=facc15&color=1e3a8a" class="w-8 h-8 rounded-full border-2 border-yellow-400">
+                Admin <i class="fa-solid fa-chevron-down text-[10px]"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= NAVIGATION ================= -->
+    <!-- Thanh menu điều hướng các module của hệ thống -->
+    <nav class="bg-[#2c4ca3] px-8 flex shadow-md" id="main-nav">
+
+        <!-- Menu Trang chủ -->
+        <div onclick="switchPage('Trang Chu', this)" class="nav-item nav-active"><i class="fa-solid fa-house"></i> Trang chủ</div>
+
+        <!-- Menu Quản lý phòng -->
+        <div onclick="switchPage('Phong', this)" class="nav-item"><i class="fa-solid fa-bed"></i> Phòng ở</div>
+
+        <!-- Menu Quản lý sinh viên -->
+        <div onclick="switchPage('Sinh Vien', this)" class="nav-item"><i class="fa-solid fa-user-group"></i> Sinh viên</div>
+
+        <!-- Menu Quản lý hợp đồng -->
+        <div onclick="switchPage('Hop Dong', this)" class="nav-item"><i class="fa-solid fa-file-lines"></i> Hợp đồng</div>
+
+        <!-- Menu Quản lý hóa đơn -->
+        <div onclick="switchPage('Hoa Don', this)" class="nav-item"><i class="fa-solid fa-wallet"></i> Hóa đơn</div>
+
+        <!-- Menu Báo cáo và thống kê -->
+        <div onclick="switchPage('Bao cao & Thong ke', this)" class="nav-item"><i class="fa-solid fa-chart-simple"></i> Báo cáo & Thống kê</div>
+    </nav>
+
+    <main id="main-content" class="flex-1 p-6 bg-gray-50">
+
+        <!-- HEADER MODULE DÙNG CHUNG --> 
+        <div id="page-header" class="mb-6"></div>
+
+        <!-- NỘI DUNG MODULE -->
+        <div id="page-body"></div>
+    </main>
+    
+    <!-- Import file JavaScript chính xử lý logic hệ thống -->
+    <script src="js/script.js"></script>
+
+    <!-- Import module trang chủ -->
+    <script src="js/module/TrangChu.js"></script>
+
+    <!-- Import module quản lý phòng -->
+    <script src="js/module/Phong.js"></script>
+
+    <!-- Import module quản lý sinh viên -->
+    <script src="js/module/SinhVien.js"></script>
+
+    <!-- Import module quản lý hợp đồng -->
+    <script src="js/module/HopDong.js"></script>
+
+    <!-- Import module quản lý hóa đơn -->
+    <script src="js/module/HoaDon.js"></script>
+
+    <!-- Import module báo cáo và thống kê -->
+    <script src="js/module/BaoCaoThongKe.js"></script>
+
+    
+
+</body>
+</html>
