@@ -33,8 +33,9 @@ DMS là ứng dụng web **Single Page Application (SPA)** xây dựng theo mô 
 | Thành phần | Công nghệ |
 |---|---|
 | Runtime | Node.js |
-| Backend framework | Express |
-| Kết nối database | `mssql` (SQL Server) |
+| Backend framework | Express ^5.3.0 |
+| Kết nối database | `mssql` ^12.8.3 (SQL Server) |
+| CORS | `cors` ^2.8.6 |
 | CSS framework | TailwindCSS (CDN) |
 | Icon | Font Awesome 6.4 (CDN) |
 | Fonts | Google Fonts – Inter, Bebas Neue, Courier Prime |
@@ -48,10 +49,12 @@ DMS là ứng dụng web **Single Page Application (SPA)** xây dựng theo mô 
 ```
 DMS/
 ├── README.md
+├── .gitignore
 └── DMS_Project/
     ├── DMSGroup6.html          ← Shell HTML duy nhất (layout, nav, modals)
     ├── style.css               ← CSS tùy chỉnh
     ├── server.js               ← Backend Express + toàn bộ REST API
+    ├── package.json            ← Khai báo dependencies
     ├── js/
     │   ├── script.js           ← Router trung tâm, helpers dùng chung
     │   └── module/
@@ -82,17 +85,17 @@ DMS/
 ### Bước 1 – Clone repo
 
 ```bash
-git clone <url-repo>
-cd DMS/DMS_Project
+git clone https://github.com/AnhTuyet04/49K211.06.git
+cd 49K211.06/DMS_Project
 ```
 
 ### Bước 2 – Cài dependencies
 
 ```bash
-npm install express mssql cors
+npm install
 ```
 
-> Nếu repo đã có sẵn thư mục `node_modules` thì bỏ qua bước này.
+> `package.json` đã có sẵn trong repo, lệnh này tự cài `express`, `mssql`, `cors`.
 
 ### Bước 3 – Cấu hình kết nối database
 
