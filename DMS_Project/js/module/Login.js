@@ -179,19 +179,25 @@ function renderLoginModule() {
                                 <!-- Divider -->
                                 <div class="w-10 h-0.5 bg-yellow-400/60 my-6 rounded-full"></div>
 
-                                <!-- Số liệu nổi bật -->
-                                <div class="grid grid-cols-3 gap-4">
-                                    <div>
-                                        <p class="text-2xl font-black text-white">6+</p>
-                                        <p class="text-blue-300 text-[11px] mt-0.5">Module</p>
+                                <!-- Thông tin liên hệ -->
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-phone text-yellow-400 text-xs"></i>
+                                        </div>
+                                        <span class="text-blue-200 text-sm">023 6384 2288</span>
                                     </div>
-                                    <div>
-                                        <p class="text-2xl font-black text-white">25+</p>
-                                        <p class="text-blue-300 text-[11px] mt-0.5">API</p>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-envelope text-yellow-400 text-xs"></i>
+                                        </div>
+                                        <span class="text-blue-200 text-sm">ktx@udn.vn</span>
                                     </div>
-                                    <div>
-                                        <p class="text-2xl font-black text-white">1</p>
-                                        <p class="text-blue-300 text-[11px] mt-0.5">Nền tảng</p>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-clock text-yellow-400 text-xs"></i>
+                                        </div>
+                                        <span class="text-blue-200 text-sm">T2 – T6 &nbsp;·&nbsp; 7:30 – 17:00</span>
                                     </div>
                                 </div>
                             </div>
