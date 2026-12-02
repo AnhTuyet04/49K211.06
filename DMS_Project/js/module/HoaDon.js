@@ -82,11 +82,39 @@ function renderHoaDonModule() {
             class="tab-item active-tab py-2 px-6 font-semibold text-gray-600 transition-all">
             Tất cả hóa đơn
         </button>
-
-
         <button id="tab-unpaid" onclick="filterHoaDon('unpaid')"
             class="tab-item py-2 px-6 font-semibold text-gray-600 transition-all flex items-center gap-2">
             Chưa thanh toán
+        </button>
+    </div>
+
+    <!-- BỘ LỌC & TÌM KIẾM -->
+    <div class="flex flex-wrap gap-3 mb-4">
+        <div class="relative flex-1 min-w-[220px]">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+            <input type="text" id="hdSearchInv" placeholder="Tìm mã hóa đơn, tên phòng..."
+                oninput="applyInvoiceFilter()"
+                class="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-white outline-none focus:border-blue-400 shadow-sm">
+        </div>
+        <select id="hdMonthFilter" onchange="applyInvoiceFilter()"
+            class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-blue-400 shadow-sm text-gray-600 cursor-pointer">
+            <option value="">Tất cả tháng</option>
+            ${Array.from({length:12},(_,i)=>`<option value="${i+1}">Tháng ${i+1}</option>`).join('')}
+        </select>
+        <select id="hdYearFilter" onchange="applyInvoiceFilter()"
+            class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-blue-400 shadow-sm text-gray-600 cursor-pointer">
+            <option value="">Tất cả năm</option>
+            ${[2024,2025,2026,2027].map(y=>`<option value="${y}" ${y===new Date().getFullYear()?'selected':''}>${y}</option>`).join('')}
+        </select>
+        <select id="hdStatusFilterInv" onchange="applyInvoiceFilter()"
+            class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-blue-400 shadow-sm text-gray-600 cursor-pointer">
+            <option value="">Tất cả trạng thái</option>
+            <option value="Đã thanh toán">Đã thanh toán</option>
+            <option value="Chưa thanh toán">Chưa thanh toán</option>
+        </select>
+        <button onclick="resetInvoiceFilter()"
+            class="px-3 py-2 text-sm text-gray-500 hover:text-red-500 flex items-center gap-1 transition-colors">
+            <i class="fa-solid fa-rotate-left text-xs"></i> Reset
         </button>
     </div>
 
@@ -429,7 +457,8 @@ async function fetchHoaDonFromServer() {
 
 
         // 4. Sau khi có dữ liệu, gọi hàm vẽ bảng để hiển thị lên màn hình
-        updateInvoiceStats(); // Cập nhật lại các chỉ số thống kê
+        filteredInvoices = [...dsHoaDon]; // init filteredInvoices
+        updateInvoiceStats();
         renderHoaDonTable();
 
 
@@ -539,7 +568,43 @@ function renderInvoicePagination(totalRows) {
 /** Hàm thực hiện chuyển trang */
 function changeInvoicePage(page) {
     invoiceCurrentPage = page;
-    renderHoaDonTable(); // Vẽ lại bảng khi đổi trang
+    renderHoaDonTable();
+}
+
+// ======================= BỘ LỌC & TÌM KIẾM =======================
+function applyInvoiceFilter() {
+    const keyword = (document.getElementById('hdSearchInv')?.value || '').toLowerCase().trim();
+    const month   = document.getElementById('hdMonthFilter')?.value || '';
+    const year    = document.getElementById('hdYearFilter')?.value || '';
+    const status  = document.getElementById('hdStatusFilterInv')?.value || '';
+
+    // Lấy base từ tab hiện tại
+    let base = currentInvoiceTab === 'unpaid'
+        ? dsHoaDon.filter(hd => hd.trangThai === 'Chưa thanh toán')
+        : [...dsHoaDon];
+
+    filteredInvoices = base.filter(hd => {
+        const matchKeyword = !keyword ||
+            (hd.id || '').toLowerCase().includes(keyword) ||
+            (hd.tenPhong || '').toLowerCase().includes(keyword);
+        const matchMonth  = !month  || String(hd.thang) === month;
+        const matchYear   = !year   || String(hd.nam)   === year;
+        const matchStatus = !status || hd.trangThai === status;
+        return matchKeyword && matchMonth && matchYear && matchStatus;
+    });
+
+    invoiceCurrentPage = 1;
+    renderHoaDonTable();
+}
+
+function resetInvoiceFilter() {
+    const ids = ['hdSearchInv', 'hdMonthFilter', 'hdYearFilter', 'hdStatusFilterInv'];
+    ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    filteredInvoices = currentInvoiceTab === 'unpaid'
+        ? dsHoaDon.filter(hd => hd.trangThai === 'Chưa thanh toán')
+        : [...dsHoaDon];
+    invoiceCurrentPage = 1;
+    renderHoaDonTable();
 }
 
 
@@ -578,10 +643,17 @@ function renderHoaDonTable() {
     if (!tbody) return;
 
 
-    // --- BƯỚC LỌC DỮ LIỆU THEO TAB ---
-    let dataDisplay = dsHoaDon;
-    if (currentInvoiceTab === 'unpaid') {
+    // --- BƯỚC LỌC DỮ LIỆU THEO TAB VÀ BỘ LỌC ---
+    let dataDisplay;
+    if (filteredInvoices.length > 0 || document.getElementById('hdSearchInv')?.value ||
+        document.getElementById('hdMonthFilter')?.value ||
+        document.getElementById('hdYearFilter')?.value ||
+        document.getElementById('hdStatusFilterInv')?.value) {
+        dataDisplay = filteredInvoices;
+    } else if (currentInvoiceTab === 'unpaid') {
         dataDisplay = dsHoaDon.filter(hd => hd.trangThai === 'Chưa thanh toán');
+    } else {
+        dataDisplay = dsHoaDon;
     }
 
 

@@ -70,14 +70,39 @@ function renderHopDongModule() {
 </div>
 
 
+<!-- BỘ LỌC & TÌM KIẾM -->
+<div class="flex flex-wrap gap-3 mb-4">
+    <div class="relative flex-1 min-w-[220px]">
+        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+        <input type="text" id="hdSearchInput" placeholder="Tìm mã HD, MSSV, tên SV, phòng..."
+            oninput="applyHopDongFilter()"
+            class="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm bg-white outline-none focus:border-blue-400 shadow-sm">
+    </div>
+    <select id="hdStatusFilter" onchange="applyHopDongFilter()"
+        class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-blue-400 shadow-sm text-gray-600 cursor-pointer">
+        <option value="">Tất cả trạng thái</option>
+        <option value="Còn hiệu lực">Còn hiệu lực</option>
+        <option value="Sắp hết hạn">Sắp hết hạn</option>
+        <option value="Đã kết thúc">Đã kết thúc</option>
+    </select>
+    <div class="flex gap-2">
+        <input type="date" id="hdDateFrom" onchange="applyHopDongFilter()" title="Từ ngày bắt đầu"
+            class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-blue-400 shadow-sm text-gray-600 cursor-pointer">
+        <input type="date" id="hdDateTo" onchange="applyHopDongFilter()" title="Đến ngày kết thúc"
+            class="border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white outline-none focus:border-blue-400 shadow-sm text-gray-600 cursor-pointer">
+    </div>
+    <button onclick="resetHopDongFilter()"
+        class="px-3 py-2 text-sm text-gray-500 hover:text-red-500 flex items-center gap-1 transition-colors">
+        <i class="fa-solid fa-rotate-left text-xs"></i> Reset
+    </button>
+</div>
+
 <!-- TAB -->
 <div class="flex mb-6 border-b border-gray-200">
     <button id="tab-all" onclick="filterHopDong('all')"
         class="tab-item active-tab py-2 px-6 font-semibold text-gray-600 transition-all">
         Danh sách hợp đồng
     </button>
-
-
     <button id="tab-warning" onclick="filterHopDong('warning')"
         class="tab-item py-2 px-6 font-semibold text-gray-600 transition-all flex items-center gap-2">
         ⚠️ Sắp hết hạn
@@ -653,6 +678,46 @@ function updateStats() {
 }
 
 
+// ======================= BỘ LỌC & TÌM KIẾM =======================
+function applyHopDongFilter() {
+    const keyword = (document.getElementById('hdSearchInput')?.value || '').toLowerCase().trim();
+    const status  = document.getElementById('hdStatusFilter')?.value || '';
+    const dateFrom = document.getElementById('hdDateFrom')?.value || '';
+    const dateTo   = document.getElementById('hdDateTo')?.value || '';
+
+    let base = currentTab === 'warning'
+        ? rawHopDong.filter(h => h.TrangThai === 'Sắp hết hạn')
+        : [...rawHopDong];
+
+    filteredHopDong = base.filter(h => {
+        const matchKeyword = !keyword || [h.MaHD, h.MSSV, h.TenSV, h.TenPhong]
+            .some(v => (v || '').toLowerCase().includes(keyword));
+        const matchStatus  = !status || h.TrangThai === status;
+        const matchFrom    = !dateFrom || h.NgayBatDau >= dateFrom;
+        const matchTo      = !dateTo   || h.NgayKetThuc <= dateTo;
+        return matchKeyword && matchStatus && matchFrom && matchTo;
+    });
+
+    // Giữ sort như tab hiện tại
+    if (currentTab === 'warning') {
+        filteredHopDong.sort((a, b) => a.ConLai !== b.ConLai ? a.ConLai - b.ConLai
+            : parseInt(b.MaHD.replace('HD','')) - parseInt(a.MaHD.replace('HD','')));
+    } else {
+        filteredHopDong.sort((a, b) =>
+            parseInt(b.MaHD.replace('HD','')) - parseInt(a.MaHD.replace('HD','')));
+    }
+
+    currentPageHD = 1;
+    renderHeader(currentTab);
+    currentTab === 'warning' ? renderTableWarning() : renderHopDongTable();
+}
+
+function resetHopDongFilter() {
+    const ids = ['hdSearchInput', 'hdStatusFilter', 'hdDateFrom', 'hdDateTo'];
+    ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    applyHopDongFilter();
+}
+
 // ======================= FILTER THEO TAB =======================
 function filterHopDong(type = "all", isReload = false) {
     currentTab = type;
@@ -666,10 +731,11 @@ function filterHopDong(type = "all", isReload = false) {
     tabAll.classList.remove("active-tab");
     tabWarning.classList.remove("active-tab");
 
-
-    // 👉 chỉ reset page khi user click tab
+    // reset bộ lọc khi đổi tab
     if (!isReload) {
         currentPageHD = 1;
+        const ids = ['hdSearchInput', 'hdStatusFilter', 'hdDateFrom', 'hdDateTo'];
+        ids.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     }
 
 
