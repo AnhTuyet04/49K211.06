@@ -1,3 +1,7 @@
+// ==========================================================
+// BASE URL - tự động dùng đúng host khi deploy
+// ==========================================================
+const BASE_URL = window.location.origin;
 
 // ==========================================================
 // CẤU TRÚC NÚT BẤM DÙNG CHUNG
@@ -5,11 +9,9 @@
 
 // const e = require("express");
 
-window.onload = () => {
-
-    renderTrangChuModule();
-
-}
+document.addEventListener("DOMContentLoaded", function () {
+    renderLoginModule();
+});
 
 /** Hàm tạo HTML cho các nút bấm dựa trên cấu hình (Style Tailwind và Icon FontAwesome) */
 function createButton(type, onClick) {
@@ -21,7 +23,7 @@ function createButton(type, onClick) {
         "Xóa": { class: "flex-1 bg-red-500 text-white py-2.5 rounded-lg font-bold hover:bg-red-600", icon: "fa-trash-can" }
     };
     const btn = config[type];
-    if (!btn) return ""; // Trả về chuỗi rỗng nếu loại nút không tồn tại trong cấu hình
+    if (!btn) return "";
     const iconHtml = btn.icon ? `<i class="fa-solid ${btn.icon}"></i> ` : "";
     return `<button onclick="${onClick}" class="${btn.class}">${iconHtml}${type}</button>`;
 }
@@ -29,65 +31,74 @@ function createButton(type, onClick) {
 // ==========================================================
 // HÀM ĐIỀU HƯỚNG CHUYỂN TRANG
 // ==========================================================
-// Hàm chuyển đổi giữa các trang/module trong giao diện 
-function switchPage(pageId, element){ 
 
-    // Bỏ active của tất cả menu 
-    document.querySelectorAll('.nav-item') 
-    .forEach(nav => nav.classList.remove('nav-active')); 
+// Hàm chuyển đổi giữa các trang/module trong giao diện
+function switchPage(pageId, element) {
 
-    // Active menu vừa click 
-    element.classList.add('nav-active'); 
-    
-    const main = document.getElementById("main-content"); 
-    if(pageId === "Phong"){ 
-        renderPhongModule(); 
-        loadPhong("Phong"); 
-    } 
-    else if(pageId === "Bao cao & Thong ke"){ 
-        renderBaoCaoThongKeModule(); 
-        loadBaoCaoThongKe(); 
-    } 
-    else if(pageId === "Trang Chu"){
+    // Restore header/nav nếu đang ở trang chủ
+    if (typeof window._restoreLayout === "function") {
+        window._restoreLayout();
+    }
+
+    // Bỏ active của tất cả menu
+    document.querySelectorAll('.nav-item')
+        .forEach(nav => nav.classList.remove('nav-active'));
+
+    // Active menu vừa click
+    if (element) {
+        element.classList.add('nav-active');
+    }
+
+    const main = document.getElementById("main-content");
+
+    if (pageId === "Phong") {
+        renderPhongModule();
+        loadPhong("Phong");
+    }
+    else if (pageId === "Bao cao & Thong ke") {
+        renderBaoCaoThongKeModule();
+    }
+    else if (pageId === "Trang Chu") {
         renderTrangChuModule();
     }
-    else if(pageId === "Sinh Vien"){
+    else if (pageId === "Sinh Vien") {
         renderSinhVienModule();
     }
-    else if(pageId === "Hop Dong"){
+    else if (pageId === "Hop Dong") {
         renderHopDongModule();
+        loadHopDong();
     }
-    else if(pageId === "Hoa Don"){
+    else if (pageId === "Hoa Don") {
         renderHoaDonModule();
     }
-    // Module chưa phát triển 
-    else{ 
+
+    // Module chưa phát triển
+    else {
         main.innerHTML = `
-        <section class="page-section active"> 
-            <main class="p-6"> 
-            <!-- Header giống các module khác --> 
-            <div class="flex justify-between items-start mb-6"> 
-                <div> 
-                    <h2 class="text-3xl font-bold text-gray-800">${pageId}</h2> 
-                    <p class="text-gray-400 mt-1 font-medium">DMS > ${pageId}</p> 
-                </div> 
-            </div> 
-            
-            <!-- Nội dung --> 
-            <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-20 text-center text-gray-400"> 
-            Module đang được phát triển 
-            </div> 
-        </section>` 
-    ;} 
+        <section class="page-section active">
+            <main class="p-6">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">${pageId}</h2>
+                    <p class="text-gray-400 mt-1 font-medium">DMS > ${pageId}</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-20 text-center text-gray-400">
+                    Module đang được phát triển
+                </div>
+            </main>
+        </section>`;
+    }
 }
 
 /** Hàm bổ trợ để chuyển sang trang Báo cáo từ thẻ thống kê */
 function goToReportPage() {
     // 1. Tìm tất cả các mục menu bên trái
     const navItems = document.querySelectorAll('.nav-item');
-    
+
     // 2. Tìm mục có tên là "Báo cáo & Thống kê"
-    const reportMenu = Array.from(navItems).find(nav => 
+    const reportMenu = Array.from(navItems).find(nav =>
         nav.innerText.includes('Báo cáo') || nav.innerText.includes('Thống kê')
     );
 
@@ -105,7 +116,7 @@ function goToReportPage() {
 // HÀM BẬT/TẮT MODAL VÀ DỌN DẸP FORM
 // ==========================================================
 // Hàm bật/tắt modal (popup form thêm/sửa dữ liệu)
-function toggleModal(id) { 
+function toggleModal(id) {
 
     // Lấy phần tử modal theo id
     const m = document.getElementById(id);
@@ -126,63 +137,51 @@ function toggleModal(id) {
         const nameInput = document.getElementById('addRoomName');
         nameInput.disabled = false;
         nameInput.style.backgroundColor = "";
-        
+
         document.getElementById('addRoomStatus').value = "Trống";
         document.getElementById('addRoomCurrent').value = "0";
     }
 }
 
 // Hàm đóng modal khi click ra bên ngoài vùng modal
-function closeModal(e, id) { 
-
+function closeModal(e, id) {
     // Kiểm tra nếu phần tử được click chính là nền modal (không phải nội dung bên trong)
-    if(e.target === document.getElementById(id)) 
-
+    if (e.target === document.getElementById(id)) {
         // Gọi lại hàm toggleModal để đóng modal
-        toggleModal(id); 
+        toggleModal(id);
+    }
 }
 
+// ==========================================================
+// TOAST
+// ==========================================================
 // hàm hiển thị thông báo (toast) khi thực hiện các thao tác như thêm/sửa dữ liệu
-function showToast(message){
-
-    // Tạo thẻ div để chứa thông báo
+function showToast(message, type = 'success') {
     const toast = document.createElement("div");
-
-    // Gán nội dung thông báo
     toast.innerText = message;
 
-    // ===== Thiết lập CSS cho toast =====
+    // Thiết lập Style cơ bản
+    Object.assign(toast.style, {
+        position: "fixed",
+        bottom: "20px",
+        left: "20px",
+        padding: "12px 20px",
+        borderRadius: "6px",
+        color: "white",
+        fontWeight: "500",
+        zIndex: "9999",
+        opacity: "0",
+        transition: "opacity 0.3s",
+        boxShadow: "0 4px 10px rgba(0,0,0,0.2)"
+    });
 
-    toast.style.position = "fixed";   // cố định vị trí trên màn hình
-    toast.style.bottom = "10px";         // cách mép dưới 
-    toast.style.left = "10px";        // cách mép trái (hiển thị góc trái)
+    // Thay đổi màu nền dựa trên loại thông báo
+    toast.style.background = type === 'success' ? "#04c54b" : "#ef4444";
 
-    toast.style.background = "#04c54b"; // màu nền (xanh lá - thường dùng cho success)
-    toast.style.color = "white";        // màu chữ
-    toast.style.padding = "12px 20px";  // khoảng cách bên trong
-    toast.style.borderRadius = "6px";   // bo góc
-    toast.style.boxShadow = "0 4px 10px rgba(0,0,0,0.2)"; // đổ bóng
-
-    toast.style.fontWeight = "500";     // độ đậm chữ
-    toast.style.zIndex = "9999";        // đảm bảo nằm trên cùng (không bị che)
-
-    toast.style.opacity = "0";          // ban đầu ẩn (phục vụ hiệu ứng fade in)
-    toast.style.transition = "opacity 0.3s"; // hiệu ứng mờ dần (fade)
-
-    // Thêm toast vào body để hiển thị
     document.body.appendChild(toast);
-
-    // ===== Hiệu ứng hiện lên (fade in) =====
-    setTimeout(()=>{
-        toast.style.opacity = "1";  // chuyển từ 0 -> 1 (hiện ra)
-    },10); // delay nhỏ để trình duyệt kịp render
-
-    // ===== Tự động ẩn sau 3 giây =====
-    setTimeout(()=>{
-        toast.style.opacity = "0"; // mờ dần (fade out)
-
-        // Sau khi fade out xong (0.3s) thì xóa khỏi DOM
-        setTimeout(()=> toast.remove(),300);
-
-    },3000); // 3000ms = 3 giây
+    setTimeout(() => toast.style.opacity = "1", 10);
+    setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 300);
+    }, 3000);
 }
