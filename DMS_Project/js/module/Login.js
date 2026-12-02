@@ -133,130 +133,168 @@ function renderLoginModule() {
 
 
     main.innerHTML = `
-        <section id="module-login" class="w-full bg-[#4a4a4a]" style="height:100vh;">
-            <div class="w-full h-full">
-                    <div class="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] w-full h-full bg-white">
+        <section id="module-login" class="w-full" style="height:100vh; background: linear-gradient(135deg, #0f2560 0%, #1e3a8a 50%, #2c4ca3 100%);">
+            <div class="w-full h-full flex items-center justify-center px-4" style="backdrop-filter: blur(0px);">
 
+                <!-- Vòng tròn trang trí nền -->
+                <div class="fixed w-[500px] h-[500px] rounded-full opacity-10 pointer-events-none" style="background: radial-gradient(circle, #facc15, transparent); top: -150px; right: -150px;"></div>
+                <div class="fixed w-[400px] h-[400px] rounded-full opacity-10 pointer-events-none" style="background: radial-gradient(circle, #60a5fa, transparent); bottom: -100px; left: -100px;"></div>
+                <div class="fixed w-[200px] h-[200px] rounded-full opacity-5 pointer-events-none" style="background: radial-gradient(circle, #ffffff, transparent); top: 40%; left: 10%;"></div>
 
-                        <!-- LEFT PANEL -->
-                        <div class="relative overflow-hidden bg-gradient-to-b from-[#2454b5] to-[#143f98] text-white px-8 pt-6 pb-6 flex flex-col">
-                            <div class="absolute w-[220px] h-[220px] rounded-full bg-white/10 -top-10 -right-12"></div>
-                            <div class="absolute w-[170px] h-[170px] rounded-full bg-white/10 -bottom-10 -left-10"></div>
+                <!-- CARD ĐĂNG NHẬP -->
+                <div class="relative w-full z-10" style="max-width: 960px;">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl" style="min-height: 560px;">
 
+                        <!-- ===== LEFT: BRAND PANEL ===== -->
+                        <div class="relative flex flex-col justify-between p-10 overflow-hidden" style="background: linear-gradient(160deg, #1e40af 0%, #1e3a8a 60%, #0f2560 100%);">
+                            <!-- Vòng tròn trang trí trong panel -->
+                            <div class="absolute w-64 h-64 rounded-full border border-white/10 -top-16 -right-16 pointer-events-none"></div>
+                            <div class="absolute w-40 h-40 rounded-full border border-white/10 bottom-10 -left-10 pointer-events-none"></div>
+                            <div class="absolute w-24 h-24 rounded-full bg-yellow-400/10 bottom-32 right-8 pointer-events-none"></div>
 
-                            <div class="flex items-center gap-3 mb-12 relative z-10">
-                                <div class="flex items-center gap-2">
-                                    <div class="bg-yellow-400 p-1 rounded">
-                                        <i class="fa-solid fa-hotel text-white text-xl"></i>
+                            <!-- Logo -->
+                            <div class="relative z-10 flex items-center gap-3">
+                                <div class="bg-yellow-400 w-10 h-10 rounded-xl flex items-center justify-center shadow-lg">
+                                    <i class="fa-solid fa-hotel text-white text-lg"></i>
+                                </div>
+                                <div>
+                                    <h1 class="text-xl font-extrabold text-white leading-tight tracking-wide">DMS</h1>
+                                    <p class="text-[9px] text-blue-300 uppercase tracking-widest">Dormitory Management System</p>
+                                </div>
+                            </div>
+
+                            <!-- Nội dung giữa panel -->
+                            <div class="relative z-10 flex-1 flex flex-col justify-center py-8">
+                                <!-- Icon building lớn -->
+                                <div class="mb-6">
+                                    <div class="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-4 shadow-inner">
+                                        <i class="fa-solid fa-building-columns text-4xl text-yellow-400"></i>
                                     </div>
-                                    <div>
-                                        <h1 class="text-xl font-extrabold text-white leading-tight">DMS</h1>
-                                        <p class="text-[8px] text-blue-200 uppercase">Dormitory Management System</p>
+                                    <h2 class="text-3xl font-black text-white leading-tight mb-2">
+                                        Hệ thống<br>
+                                        <span class="text-yellow-400">Quản lý KTX</span>
+                                    </h2>
+                                    <p class="text-blue-200 text-sm leading-relaxed mt-3 max-w-xs">
+                                        Quản lý phòng ở, sinh viên, hợp đồng và hóa đơn trên một nền tảng duy nhất.
+                                    </p>
+                                </div>
+
+                                <!-- 3 tính năng nổi bật -->
+                                <div class="space-y-3 mt-2">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-bed text-yellow-400 text-sm"></i>
+                                        </div>
+                                        <span class="text-blue-100 text-sm font-medium">Quản lý phòng & sinh viên</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-file-contract text-yellow-400 text-sm"></i>
+                                        </div>
+                                        <span class="text-blue-100 text-sm font-medium">Hợp đồng & hóa đơn tự động</span>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-chart-pie text-yellow-400 text-sm"></i>
+                                        </div>
+                                        <span class="text-blue-100 text-sm font-medium">Báo cáo & thống kê trực quan</span>
                                     </div>
                                 </div>
                             </div>
 
-
-                            <div class="flex-1 flex items-center justify-center">
-                                <div class="relative rounded-[22px] border border-white/10 bg-white/5 h-[320px] w-full max-w-[540px] overflow-hidden flex items-center justify-center">
-                                    <div class="absolute w-28 h-28 rounded-full bg-white/10 left-8 top-12"></div>
-                                    <div class="absolute w-12 h-12 rounded-full bg-white/10 left-16 bottom-10"></div>
-                                    <div class="absolute w-20 h-20 rounded-full bg-white/10 right-6 bottom-5"></div>
-                                    <div class="absolute w-16 h-16 rounded-full bg-white/10 right-16 top-20"></div>
-                                    <div class="absolute w-[120px] h-[120px] rounded-full bg-white/8 left-24 bottom-5"></div>
-
-
-                                    <div class="relative z-10 w-[120px] h-[145px] bg-slate-50 rounded-[16px] shadow-2xl flex items-center justify-center">
-                                        <div class="absolute top-[-8px] left-1/2 -translate-x-1/2 w-[42px] h-[12px] bg-slate-300 rounded-full"></div>
-
-
-                                        <div class="w-[78px] h-[102px] bg-gradient-to-b from-blue-100 to-blue-50 rounded-[12px] relative">
-                                            <div class="absolute top-4 left-4 w-5 h-5 rounded-full bg-yellow-400"></div>
-                                            <div class="absolute top-5 left-9 w-5 h-5 rounded-full bg-blue-600"></div>
-
-
-                                            <div class="absolute top-12 left-4 right-4 h-1.5 bg-blue-300 rounded-full"></div>
-                                            <div class="absolute top-[52px] left-4 right-4 h-1.5 bg-blue-300 rounded-full"></div>
-                                            <div class="absolute top-[64px] left-4 right-7 h-1.5 bg-blue-300 rounded-full"></div>
-
-
-                                            <div class="absolute bottom-0 left-4 w-4 h-7 bg-yellow-400 rounded-b"></div>
-                                        </div>
-                                    </div>
-                                </div>
+                            <!-- Footer panel -->
+                            <div class="relative z-10">
+                                <p class="text-blue-300 text-[11px]">© 2026 DMS – Nhóm 06 · 49K211</p>
                             </div>
                         </div>
 
+                        <!-- ===== RIGHT: FORM PANEL ===== -->
+                        <div class="bg-white flex items-center justify-center p-10 lg:p-12">
+                            <div class="w-full max-w-sm">
 
-                        <!-- RIGHT PANEL -->
-                        <div class="bg-[#f8fafc] px-10 lg:px-16 py-8 flex items-center justify-center">
-                            <div class="w-full max-w-[540px]">
-                                <h2 class="text-[64px] font-extrabold text-[#123b90] leading-none mb-12">
-                                    Đăng nhập
-                                </h2>
-
+                                <!-- Tiêu đề -->
+                                <div class="mb-8">
+                                    <h3 class="text-3xl font-black text-[#0f2560] mb-1">Đăng nhập</h3>
+                                    <p class="text-gray-400 text-sm">Nhập thông tin tài khoản để tiếp tục</p>
+                                </div>
 
                                 <form id="loginForm" novalidate>
-                                    <div class="mb-7">
-                                        <label for="loginEmail" class="block mb-3 text-[15px] font-bold text-slate-700">
+
+                                    <!-- Email -->
+                                    <div class="mb-5">
+                                        <label for="loginEmail" class="block mb-2 text-[13px] font-bold text-slate-600 uppercase tracking-wider">
                                             Email
                                         </label>
-                                        <input
-                                            type="text"
-                                            id="loginEmail"
-                                            name="email"
-                                            placeholder="Nhập email"
-                                            autocomplete="username"
-                                            class="w-full h-14 rounded-[12px] border border-slate-200 bg-white px-5 text-[15px] outline-none focus:border-blue-400"
-                                        />
-                                        <p id="loginEmailError" class="mt-2 text-[12px] text-red-500 font-medium hidden"></p>
+                                        <div class="relative">
+                                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                                                <i class="fa-regular fa-envelope text-sm"></i>
+                                            </span>
+                                            <input
+                                                type="text"
+                                                id="loginEmail"
+                                                name="email"
+                                                placeholder="Nhập địa chỉ email"
+                                                autocomplete="username"
+                                                class="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-[14px] outline-none transition focus:border-blue-500 focus:bg-white focus:shadow-sm"
+                                            />
+                                        </div>
+                                        <p id="loginEmailError" class="mt-1.5 text-[12px] text-red-500 font-medium hidden"></p>
                                     </div>
 
-
-                                    <div class="mb-5">
-                                        <label for="loginPassword" class="block mb-3 text-[15px] font-bold text-slate-700">
+                                    <!-- Mật khẩu -->
+                                    <div class="mb-6">
+                                        <label for="loginPassword" class="block mb-2 text-[13px] font-bold text-slate-600 uppercase tracking-wider">
                                             Mật khẩu
                                         </label>
-
-
                                         <div class="relative">
+                                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                                                <i class="fa-solid fa-lock text-sm"></i>
+                                            </span>
                                             <input
                                                 type="password"
                                                 id="loginPassword"
                                                 name="password"
                                                 placeholder="Nhập mật khẩu"
                                                 autocomplete="current-password"
-                                                class="w-full h-14 rounded-[12px] border border-slate-200 bg-white px-5 pr-14 text-[15px] outline-none focus:border-blue-400"
+                                                class="w-full h-12 rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-12 text-[14px] outline-none transition focus:border-blue-500 focus:bg-white focus:shadow-sm"
                                             />
-
-
                                             <button
                                                 type="button"
                                                 id="toggleLoginPassword"
-                                                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-600"
+                                                class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-blue-600 transition-colors"
                                                 aria-label="Hiện mật khẩu"
                                             >
-                                                <i class="fa-regular fa-eye"></i>
+                                                <i class="fa-regular fa-eye text-sm"></i>
                                             </button>
                                         </div>
-
-
-                                        <p id="loginPasswordError" class="mt-2 text-[12px] text-red-500 font-medium hidden"></p>
+                                        <p id="loginPasswordError" class="mt-1.5 text-[12px] text-red-500 font-medium hidden"></p>
                                     </div>
 
-
+                                    <!-- Nút đăng nhập -->
                                     <button
                                         type="submit"
-                                        class="w-full h-14 rounded-[12px] bg-gradient-to-b from-[#2454b5] to-[#17469e] text-white text-[16px] font-bold shadow-[0_10px_20px_rgba(37,84,181,0.28)] hover:opacity-95"
+                                        class="w-full h-12 rounded-xl text-white text-[14px] font-bold tracking-wide transition-all hover:opacity-90 active:scale-[0.98] flex items-center justify-center gap-2"
+                                        style="background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%); box-shadow: 0 8px 24px rgba(30,58,138,0.35);"
                                     >
+                                        <i class="fa-solid fa-right-to-bracket"></i>
                                         Đăng nhập
                                     </button>
+
                                 </form>
+
+                                <!-- Divider + hint -->
+                                <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+                                    <p class="text-slate-400 text-[12px]">
+                                        <i class="fa-solid fa-shield-halved text-blue-400 mr-1"></i>
+                                        Hệ thống được bảo mật · Chỉ dành cho quản trị viên
+                                    </p>
+                                </div>
+
                             </div>
                         </div>
 
-
                     </div>
+                </div>
             </div>
         </section>
     `;
