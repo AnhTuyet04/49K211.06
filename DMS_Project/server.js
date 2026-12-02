@@ -9,18 +9,16 @@ let pool; // Khai báo pool toàn cục
    KẾT NỐI DATABASE SQL SERVER
 ========================================================================================================== */
 const dbConfig = {
-    user: "db_ac7ee6_dms_admin",
-    password: "@Nhtuyet2712",
-    server: "SQL5110.site4now.net",
-    database: "db_ac7ee6_dms",
+    user: "sa",                          // ← tên đăng nhập SQL Server
+    password: "admin2712",               // ← mật khẩu
+    server: "DESKTOP-N41HMTC\\TUYET",   // ← tên máy\\tên instance SQL Server
+    database: "DMS_Group6",              // ← tên database
     options: {
         encrypt: false,
-        trustServerCertificate: true,
-        enableArithAbort: true,
-        useUTC: true
-        // charset: 'UTF-8'
+        trustServerCertificate: true
     }
-};
+}
+sql.connect(dbConfig).then(p => { pool = p; console.log("Kết nối SQL Server thành công"); }).catch(err => console.log("Lỗi kết nối SQL Server:", err));
 
 const app = express();
 
