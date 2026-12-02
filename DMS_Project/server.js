@@ -9,11 +9,12 @@ let pool; // Khai báo pool toàn cục
    KẾT NỐI DATABASE SQL SERVER
 ========================================================================================================== */
 const dbConfig = {
-    user: "sa",                          // ← tên đăng nhập SQL Server
-    password: "admin2712",               // ← mật khẩu
-    server: "DESKTOP-N41HMTC\\TUYET",   // ← tên máy\\tên instance SQL Server
-    database: "DMS_Group6",              // ← tên database
+    user: "dms_user",
+    password: "DMS12345",
+    server: "DESKTOP-N41HMTC",
+    database: "DMS_KTX",
     options: {
+        instanceName: "ANHTUYET",
         encrypt: false,
         trustServerCertificate: true
     }
@@ -462,7 +463,7 @@ app.put("/api/HopDong/note/:id", async (req, res) => {
 app.get("/api/login", async (req, res) => {
     try {
         const result = await pool.request().query(`
-            SELECT MaTaiKhoan, Email, MatKhau, TenHienThi, SoDienThoai, VaiTro, LanDangNhapCuoi
+            SELECT MaUser, Username, Password, Role
             FROM TaiKhoan
         `);
         res.json(result.recordset);
@@ -494,14 +495,11 @@ app.post("/api/login", async (req, res) => {
             .input("MatKhau", sql.NVarChar, MatKhau)
             .query(`
                 SELECT
-                    MaTaiKhoan,
-                    Email,
-                    TenHienThi,
-                    SoDienThoai,
-                    VaiTro,
-                    LanDangNhapCuoi
+                    MaUser        AS MaTaiKhoan,
+                    Username      AS Email,
+                    Role          AS VaiTro
                 FROM TaiKhoan
-                WHERE Email = @Email AND MatKhau = @MatKhau
+                WHERE Username = @Email AND Password = @MatKhau
             `);
 
         if (result.recordset.length === 0) {
@@ -511,14 +509,6 @@ app.post("/api/login", async (req, res) => {
             });
         }
 
-        await pool.request()
-            .input("Email", sql.NVarChar, Email)
-            .query(`
-                UPDATE TaiKhoan
-                SET LanDangNhapCuoi = GETDATE()
-                WHERE Email = @Email
-            `);
-
         const user = result.recordset[0];
 
         res.status(200).json({
@@ -527,10 +517,10 @@ app.post("/api/login", async (req, res) => {
             user: {
                 MaTaiKhoan: user.MaTaiKhoan,
                 Email: user.Email,
-                TenHienThi: user.TenHienThi,
-                SoDienThoai: user.SoDienThoai,
+                TenHienThi: user.Email,
+                SoDienThoai: "",
                 VaiTro: user.VaiTro,
-                LanDangNhapCuoi: user.LanDangNhapCuoi
+                LanDangNhapCuoi: null
             }
         });
 
