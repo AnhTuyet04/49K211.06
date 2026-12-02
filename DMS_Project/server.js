@@ -9,12 +9,11 @@ let pool; // Khai báo pool toàn cục
    KẾT NỐI DATABASE SQL SERVER
 ========================================================================================================== */
 const dbConfig = {
-    user: "dms_user",
-    password: "DMS12345",
-    server: "DESKTOP-N41HMTC",
-    database: "DMS_KTX",
+    user: "sa",
+    password: "admin2712",
+    server: "DESKTOP-N41HMTC\\ANHTUYET",
+    database: "DMS_Group6",
     options: {
-        instanceName: "ANHTUYET",
         encrypt: false,
         trustServerCertificate: true
     }
@@ -463,7 +462,7 @@ app.put("/api/HopDong/note/:id", async (req, res) => {
 app.get("/api/login", async (req, res) => {
     try {
         const result = await pool.request().query(`
-            SELECT MaUser, Username, Password, Role
+            SELECT MaTaiKhoan, Email, MatKhau, TenHienThi, SoDienThoai, VaiTro, LanDangNhapCuoi
             FROM TaiKhoan
         `);
         res.json(result.recordset);
@@ -495,11 +494,14 @@ app.post("/api/login", async (req, res) => {
             .input("MatKhau", sql.NVarChar, MatKhau)
             .query(`
                 SELECT
-                    MaUser        AS MaTaiKhoan,
-                    Username      AS Email,
-                    Role          AS VaiTro
+                    MaTaiKhoan,
+                    Email,
+                    TenHienThi,
+                    SoDienThoai,
+                    VaiTro,
+                    LanDangNhapCuoi
                 FROM TaiKhoan
-                WHERE Username = @Email AND Password = @MatKhau
+                WHERE Email = @Email AND MatKhau = @MatKhau
             `);
 
         if (result.recordset.length === 0) {
@@ -509,6 +511,14 @@ app.post("/api/login", async (req, res) => {
             });
         }
 
+        await pool.request()
+            .input("Email", sql.NVarChar, Email)
+            .query(`
+                UPDATE TaiKhoan
+                SET LanDangNhapCuoi = GETDATE()
+                WHERE Email = @Email
+            `);
+
         const user = result.recordset[0];
 
         res.status(200).json({
@@ -517,10 +527,10 @@ app.post("/api/login", async (req, res) => {
             user: {
                 MaTaiKhoan: user.MaTaiKhoan,
                 Email: user.Email,
-                TenHienThi: user.Email,
-                SoDienThoai: "",
+                TenHienThi: user.TenHienThi,
+                SoDienThoai: user.SoDienThoai,
                 VaiTro: user.VaiTro,
-                LanDangNhapCuoi: null
+                LanDangNhapCuoi: user.LanDangNhapCuoi
             }
         });
 
