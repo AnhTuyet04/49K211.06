@@ -147,64 +147,58 @@ function renderLoginModule() {
 
                         <!-- ===== LEFT: BRAND PANEL ===== -->
                         <div class="relative flex flex-col justify-between p-10 overflow-hidden" style="background: linear-gradient(160deg, #1e40af 0%, #1e3a8a 60%, #0f2560 100%);">
-                            <!-- Vòng tròn trang trí trong panel -->
-                            <div class="absolute w-64 h-64 rounded-full border border-white/10 -top-16 -right-16 pointer-events-none"></div>
-                            <div class="absolute w-40 h-40 rounded-full border border-white/10 bottom-10 -left-10 pointer-events-none"></div>
-                            <div class="absolute w-24 h-24 rounded-full bg-yellow-400/10 bottom-32 right-8 pointer-events-none"></div>
+                            <!-- Hình trang trí -->
+                            <div class="absolute w-72 h-72 rounded-full border border-white/10 -top-20 -right-20 pointer-events-none"></div>
+                            <div class="absolute w-48 h-48 rounded-full border border-white/10 -bottom-16 -left-16 pointer-events-none"></div>
+                            <div class="absolute w-32 h-32 rounded-full bg-yellow-400/5 bottom-24 right-6 pointer-events-none"></div>
 
                             <!-- Logo -->
                             <div class="relative z-10 flex items-center gap-3">
-                                <div class="bg-yellow-400 w-10 h-10 rounded-xl flex items-center justify-center shadow-lg">
+                                <div class="bg-yellow-400 w-10 h-10 rounded-xl flex items-center justify-center shadow-lg shrink-0">
                                     <i class="fa-solid fa-hotel text-white text-lg"></i>
                                 </div>
                                 <div>
-                                    <h1 class="text-xl font-extrabold text-white leading-tight tracking-wide">DMS</h1>
+                                    <p class="text-white font-extrabold text-lg leading-tight tracking-wide">DMS</p>
                                     <p class="text-[9px] text-blue-300 uppercase tracking-widest">Dormitory Management System</p>
                                 </div>
                             </div>
 
-                            <!-- Nội dung giữa panel -->
-                            <div class="relative z-10 flex-1 flex flex-col justify-center py-8">
-                                <!-- Icon building lớn -->
-                                <div class="mb-6">
-                                    <div class="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-4 shadow-inner">
-                                        <i class="fa-solid fa-building-columns text-4xl text-yellow-400"></i>
-                                    </div>
-                                    <h2 class="text-3xl font-black text-white leading-tight mb-2">
-                                        Hệ thống<br>
-                                        <span class="text-yellow-400">Quản lý KTX</span>
-                                    </h2>
-                                    <p class="text-blue-200 text-sm leading-relaxed mt-3 max-w-xs">
-                                        Quản lý phòng ở, sinh viên, hợp đồng và hóa đơn trên một nền tảng duy nhất.
-                                    </p>
-                                </div>
+                            <!-- Nội dung giữa -->
+                            <div class="relative z-10 flex-1 flex flex-col justify-center py-10">
 
-                                <!-- 3 tính năng nổi bật -->
-                                <div class="space-y-3 mt-2">
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                                            <i class="fa-solid fa-bed text-yellow-400 text-sm"></i>
-                                        </div>
-                                        <span class="text-blue-100 text-sm font-medium">Quản lý phòng & sinh viên</span>
+                                <!-- Tagline lớn -->
+                                <p class="text-blue-300 text-xs font-bold uppercase tracking-[0.2em] mb-3">Hệ thống quản lý</p>
+                                <h2 class="text-[2.6rem] font-black text-white leading-[1.1] mb-4">
+                                    Ký túc xá<br>
+                                    <span class="text-yellow-400">thông minh.</span>
+                                </h2>
+                                <p class="text-blue-200/80 text-sm leading-relaxed max-w-[260px]">
+                                    Quản lý toàn diện phòng ở, sinh viên, hợp đồng và hóa đơn trên một nền tảng.
+                                </p>
+
+                                <!-- Divider -->
+                                <div class="w-10 h-0.5 bg-yellow-400/60 my-6 rounded-full"></div>
+
+                                <!-- Số liệu nổi bật -->
+                                <div class="grid grid-cols-3 gap-4">
+                                    <div>
+                                        <p class="text-2xl font-black text-white">6+</p>
+                                        <p class="text-blue-300 text-[11px] mt-0.5">Module</p>
                                     </div>
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                                            <i class="fa-solid fa-file-contract text-yellow-400 text-sm"></i>
-                                        </div>
-                                        <span class="text-blue-100 text-sm font-medium">Hợp đồng & hóa đơn tự động</span>
+                                    <div>
+                                        <p class="text-2xl font-black text-white">25+</p>
+                                        <p class="text-blue-300 text-[11px] mt-0.5">API</p>
                                     </div>
-                                    <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
-                                            <i class="fa-solid fa-chart-pie text-yellow-400 text-sm"></i>
-                                        </div>
-                                        <span class="text-blue-100 text-sm font-medium">Báo cáo & thống kê trực quan</span>
+                                    <div>
+                                        <p class="text-2xl font-black text-white">1</p>
+                                        <p class="text-blue-300 text-[11px] mt-0.5">Nền tảng</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Footer panel -->
+                            <!-- Footer -->
                             <div class="relative z-10">
-                                <p class="text-blue-300 text-[11px]">© 2026 DMS – Nhóm 06 · 49K211</p>
+                                <p class="text-blue-400 text-[11px]">© 2026 DMS · Nhóm 06 · 49K211</p>
                             </div>
                         </div>
 
